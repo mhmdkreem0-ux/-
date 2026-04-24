@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>رواسي لطب الأسنان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* ─── DESIGN TOKENS ─────────────────────────────────────── */
+:root {
+  --teal-900: #0a3d38;
+  --teal-700: #0a4f4a;
+  --teal-500: #0d8b80;
+  --teal-300: #1aa395;
+  --teal-100: #d1f0ed;
+  --gold:     #c9a84c;
+  --gold-lt:  #e8c97a;
+  --cream:    #f8f5f0;
+  --ink:      #1a1a1a;
+  --ink-60:   #5c5c5c;
+  --ink-30:   #b0b0b0;
+  --white:    #ffffff;
+  --card-bg:  #ffffff;
+  --border:   #e8e2da;
+  --shadow:   0 8px 32px rgba(10,63,56,.12);
+  --shadow-lg:0 20px 60px rgba(10,63,56,.18);
+  --r:        16px;
+  --r-lg:     24px;
+  --nav-h:    64px;
+  --font-ar:  'Tajawal', sans-serif;
+  --transition: .3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --cream:   #0f1a19;
+  --ink:     #f0ede8;
+  --ink-60:  #a8b8b5;
+  --ink-30:  #4a5e5b;
+  --card-bg: #162320;
+  --border:  #1e3330;
+  --white:   #1a2e2b;
+  --shadow:  0 8px 32px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.5);
+  --teal-100:#0a2825;
+}
+
+/* ─── RESET & BASE ──────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--font-ar);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+  transition:background var(--transition),color var(--transition);
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+button,input,select,textarea{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--teal-300);border-radius:99px}
+
+/* ─── NAV ───────────────────────────────────────────────── */
+nav {
+  position:fixed;top:0;left:0;right:0;
+  height:var(--nav-h);
+  background:rgba(248,245,240,.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  z-index:100;
+  transition:background var(--transition);
+}
+[data-theme="dark"] nav{background:rgba(15,26,25,.88)}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  height:100%;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;
+}
+.nav-logo{
+  font-size:1.25rem;font-weight:800;
+  background:linear-gradient(135deg,var(--teal-700),var(--teal-300));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:-.02em;
+}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{
+  font-size:.9rem;font-weight:500;color:var(--ink-60);
+  transition:color var(--transition);
+  padding:6px 0;
+  border-bottom:2px solid transparent;
+}
+.nav-links a:hover{color:var(--teal-500);border-bottom-color:var(--teal-300)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn-theme{
+  background:none;border:1px solid var(--border);
+  border-radius:50%;width:38px;height:38px;
+  cursor:pointer;font-size:1rem;
+  display:grid;place-items:center;
+  transition:all var(--transition);color:var(--ink);
+}
+.btn-theme:hover{border-color:var(--teal-500);background:var(--teal-100)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--teal-700),var(--teal-500));
+  color:#fff;border:none;border-radius:10px;
+  padding:8px 20px;font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:all var(--transition);
+  box-shadow:0 4px 12px rgba(10,79,74,.25);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,79,74,.35)}
+.btn-primary:active{transform:translateY(0)}
+.nav-hamburger{
+  display:none;background:none;border:1px solid var(--border);
+  border-radius:8px;padding:6px 10px;cursor:pointer;
+  font-size:1.1rem;color:var(--ink);
+}
+.mobile-menu{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;
+  background:var(--cream);border-bottom:1px solid var(--border);
+  padding:16px 20px;flex-direction:column;gap:12px;
+  z-index:99;
+  animation:slideDown .25s ease;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  padding:10px 0;font-weight:500;color:var(--ink-60);
+  border-bottom:1px solid var(--border);font-size:1rem;
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── HERO ──────────────────────────────────────────────── */
+.hero{
+  min-height:100svh;
+  display:grid;place-items:center;
+  padding: calc(var(--nav-h) + 40px) 20px 60px;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(13,139,128,.12) 0%,transparent 70%),
+    var(--cream);
+}
+.hero-bg-orb{
+  position:absolute;pointer-events:none;border-radius:50%;filter:blur(60px);
+}
+.orb1{
+  width:500px;height:500px;top:-100px;right:-100px;
+  background:radial-gradient(circle,rgba(13,139,128,.15),transparent 70%);
+}
+.orb2{
+  width:400px;height:400px;bottom:-50px;left:-80px;
+  background:radial-gradient(circle,rgba(201,168,76,.12),transparent 70%);
+}
+.hero-content{
+  max-width:700px;text-align:center;position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--teal-100);color:var(--teal-700);
+  border:1px solid rgba(13,139,128,.2);
+  border-radius:99px;padding:6px 16px;
+  font-size:.8rem;font-weight:600;letter-spacing:.05em;
+  margin-bottom:24px;
+  animation:fadeInUp .6s ease both;
+}
+.hero-badge svg{width:14px;height:14px;fill:currentColor}
+.hero-title{
+  font-size:clamp(2rem,6vw,3.8rem);
+  font-weight:800;line-height:1.15;
+  letter-spacing:-.03em;
+  margin-bottom:16px;
+  animation:fadeInUp .6s .1s ease both;
+}
+.hero-title span{
+  background:linear-gradient(135deg,var(--teal-500),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--ink-60);
+  max-width:520px;margin:0 auto 36px;
+  animation:fadeInUp .6s .2s ease both;
+}
+.hero-ctas{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp .6s .3s ease both;
+}
+.btn-secondary{
+  background:var(--card-bg);
+  color:var(--ink);border:1.5px solid var(--border);
+  border-radius:10px;padding:12px 24px;
+  font-size:.95rem;font-weight:600;cursor:pointer;
+  transition:all var(--transition);
+}
+.btn-secondary:hover{border-color:var(--teal-300);color:var(--teal-500);transform:translateY(-1px)}
+.btn-lg{padding:14px 32px;font-size:1rem;border-radius:12px}
+.hero-stats{
+  display:flex;gap:32px;justify-content:center;margin-top:56px;
+  flex-wrap:wrap;
+  animation:fadeInUp .6s .4s ease both;
+}
+.stat{text-align:center}
+.stat-num{
+  font-size:1.8rem;font-weight:800;
+  background:linear-gradient(135deg,var(--teal-500),var(--teal-300));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.stat-label{font-size:.8rem;color:var(--ink-60);margin-top:2px}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SECTION COMMON ────────────────────────────────────── */
+section{padding:72px 20px}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{
+  display:inline-block;
+  font-size:.75rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--teal-500);
+  margin-bottom:10px;
+}
+.section-title{
+  font-size:clamp(1.6rem,4vw,2.4rem);
+  font-weight:800;letter-spacing:-.02em;
+  margin-bottom:12px;
+}
+.section-desc{font-size:1rem;color:var(--ink-60);max-width:520px}
+
+/* ─── FEATURES ──────────────────────────────────────────── */
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;margin-top:48px;
+}
+.feature-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:28px;
+  transition:all var(--transition);
+  position:relative;overflow:hidden;
+}
+.feature-card::before{
+  content:'';position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(13,139,128,.04),transparent);
+  opacity:0;transition:opacity var(--transition);
+}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature-card:hover::before{opacity:1}
+.feature-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:linear-gradient(135deg,var(--teal-700),var(--teal-500));
+  display:grid;place-items:center;margin-bottom:18px;
+  font-size:1.3rem;
+}
+.feature-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.feature-card p{font-size:.9rem;color:var(--ink-60);line-height:1.6}
+
+/* ─── BOOKING SECTION ───────────────────────────────────── */
+#booking{background:linear-gradient(180deg,var(--cream) 0%,var(--teal-100) 100%)}
+[data-theme="dark"] #booking{background:linear-gradient(180deg,var(--cream) 0%,#0a2825 100%)}
+.booking-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;
+  align-items:start;margin-top:48px;
+}
+.booking-form-wrap{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:32px;
+  box-shadow:var(--shadow);
+}
+.booking-info h3{font-size:1.3rem;font-weight:700;margin-bottom:12px}
+.booking-info p{font-size:.95rem;color:var(--ink-60);margin-bottom:28px;line-height:1.7}
+.booking-steps{display:flex;flex-direction:column;gap:16px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step-num{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-700),var(--teal-500));
+  color:#fff;font-size:.85rem;font-weight:700;
+  display:grid;place-items:center;flex-shrink:0;margin-top:2px;
+}
+.step-text h4{font-size:.95rem;font-weight:600;margin-bottom:2px}
+.step-text p{font-size:.85rem;color:var(--ink-60)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:16px}
+.form-group label{
+  display:block;font-size:.85rem;font-weight:600;
+  margin-bottom:6px;color:var(--ink-60);
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;
+  background:var(--cream);border:1.5px solid var(--border);
+  border-radius:10px;padding:11px 14px;
+  font-size:.95rem;font-family:inherit;color:var(--ink);
+  transition:border-color var(--transition),box-shadow var(--transition);
+  outline:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:var(--teal-500);
+  box-shadow:0 0 0 3px rgba(13,139,128,.12);
+}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-group select option{background:var(--card-bg)}
+.form-title{font-size:1.1rem;font-weight:700;margin-bottom:20px}
+.form-success{
+  display:none;text-align:center;padding:32px 16px;
+}
+.form-success.show{display:block}
+.success-icon{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-700),var(--teal-500));
+  display:grid;place-items:center;margin:0 auto 16px;
+  font-size:1.8rem;
+}
+.form-success h3{font-size:1.2rem;font-weight:700;margin-bottom:8px}
+.form-success p{font-size:.9rem;color:var(--ink-60);margin-bottom:20px}
+/* QR */
+.qr-wrap{
+  margin-top:20px;
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:12px;padding:20px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.qr-label{font-size:.85rem;color:var(--ink-60);font-weight:600}
+#qr-canvas{border-radius:8px;overflow:hidden}
+.btn-download-qr{
+  background:var(--teal-100);color:var(--teal-700);
+  border:1px solid rgba(13,139,128,.2);
+  border-radius:8px;padding:8px 18px;
+  font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:all var(--transition);
+}
+.btn-download-qr:hover{background:var(--teal-500);color:#fff}
+
+/* ─── DOCTORS ───────────────────────────────────────────── */
+.doctors-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;margin-top:48px;
+}
+.doctor-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:24px;text-align:center;
+  transition:all var(--transition);
+  cursor:default;
+}
+.doctor-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.doctor-avatar{
+  width:72px;height:72px;border-radius:50%;
+  margin:0 auto 14px;
+  display:grid;place-items:center;
+  font-size:1.6rem;
+  color:#fff;
+}
+.doctor-card h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.doctor-card p{font-size:.85rem;color:var(--ink-60);margin-bottom:12px}
+.doctor-badge{
+  display:inline-block;background:var(--teal-100);color:var(--teal-700);
+  border-radius:99px;padding:3px 12px;font-size:.75rem;font-weight:600;
+}
+
+/* ─── AI CHAT ────────────────────────────────────────────── */
+#ai-chat{
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 50%,rgba(10,63,56,.06) 0%,transparent 70%),
+    var(--cream);
+}
+.ai-layout{
+  display:grid;grid-template-columns:1fr 1.2fr;gap:48px;
+  align-items:start;margin-top:48px;
+}
+.ai-info{}
+.ai-info h3{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.ai-info p{font-size:.95rem;color:var(--ink-60);line-height:1.7;margin-bottom:20px}
+.ai-capabilities{display:flex;flex-direction:column;gap:10px}
+.ai-cap{
+  display:flex;gap:10px;align-items:center;
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:10px;padding:12px 16px;
+  font-size:.9rem;
+}
+.ai-cap-icon{font-size:1.1rem}
+.chat-window{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;
+  height:520px;
+}
+.chat-header{
+  padding:16px 20px;
+  background:linear-gradient(135deg,var(--teal-900),var(--teal-700));
+  color:#fff;display:flex;align-items:center;gap:12px;
+}
+.chat-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.2);
+  display:grid;place-items:center;font-size:1rem;flex-shrink:0;
+}
+.chat-header-text{}
+.chat-header-text strong{display:block;font-size:.95rem}
+.chat-header-text span{font-size:.75rem;opacity:.75}
+.online-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#4ade80;margin-right:auto;
+  box-shadow:0 0 6px #4ade80;
+}
+.chat-messages{
+  flex:1;overflow-y:auto;padding:20px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.msg{display:flex;gap:10px;align-items:flex-end;max-width:85%}
+.msg.user{flex-direction:row-reverse;margin-right:0;margin-left:auto}
+.msg-bubble{
+  background:var(--teal-100);color:var(--ink);
+  border-radius:18px 18px 4px 18px;
+  padding:10px 14px;font-size:.9rem;line-height:1.55;
+  word-break:break-word;
+}
+.msg.user .msg-bubble{
+  background:linear-gradient(135deg,var(--teal-700),var(--teal-500));
+  color:#fff;border-radius:18px 18px 18px 4px;
+}
+.msg-avatar{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-700),var(--teal-500));
+  display:grid;place-items:center;font-size:.7rem;color:#fff;flex-shrink:0;
+}
+.msg.user .msg-avatar{background:var(--gold);font-size:.75rem}
+.typing-indicator{
+  display:flex;gap:4px;align-items:center;padding:10px 14px;
+  background:var(--teal-100);border-radius:18px 18px 4px 18px;
+}
+.typing-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--teal-500);
+  animation:typingBounce 1.2s infinite;
+}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-input-area{
+  padding:14px 16px;border-top:1px solid var(--border);
+  display:flex;gap:10px;
+}
+.chat-input{
+  flex:1;background:var(--cream);border:1.5px solid var(--border);
+  border-radius:12px;padding:10px 14px;
+  font-size:.9rem;font-family:inherit;color:var(--ink);
+  outline:none;resize:none;max-height:120px;
+  transition:border-color var(--transition);
+}
+.chat-input:focus{border-color:var(--teal-500)}
+.chat-send{
+  background:linear-gradient(135deg,var(--teal-700),var(--teal-500));
+  color:#fff;border:none;border-radius:12px;
+  width:44px;height:44px;cursor:pointer;
+  display:grid;place-items:center;font-size:1rem;
+  flex-shrink:0;transition:all var(--transition);
+  align-self:flex-end;
+}
+.chat-send:hover{transform:scale(1.05);box-shadow:0 4px 12px rgba(13,139,128,.4)}
+.chat-send:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.suggested-qs{
+  padding:0 16px 14px;display:flex;gap:8px;flex-wrap:wrap;
+}
+.sq{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:99px;padding:5px 12px;font-size:.78rem;
+  cursor:pointer;transition:all var(--transition);color:var(--ink-60);
+  white-space:nowrap;
+}
+.sq:hover{border-color:var(--teal-300);color:var(--teal-500);background:var(--teal-100)}
+
+/* ─── FOOTER ────────────────────────────────────────────── */
+footer{
+  background:var(--teal-900);color:rgba(255,255,255,.7);
+  padding:48px 20px 28px;text-align:center;
+}
+.footer-logo{
+  font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:8px;
+}
+.footer-desc{font-size:.9rem;margin-bottom:24px;max-width:400px;margin-left:auto;margin-right:auto}
+.footer-links{display:flex;gap:20px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+.footer-links a{font-size:.85rem;color:rgba(255,255,255,.6);transition:color var(--transition)}
+.footer-links a:hover{color:#fff}
+.footer-bottom{font-size:.8rem;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;margin-top:8px}
+
+/* ─── TOAST ─────────────────────────────────────────────── */
+.toast-container{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{
+  background:var(--teal-900);color:#fff;
+  border-radius:12px;padding:12px 20px;
+  font-size:.9rem;font-weight:500;
+  box-shadow:var(--shadow-lg);
+  animation:toastIn .3s ease;pointer-events:auto;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── MOBILE RESPONSIVE ─────────────────────────────────── */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-hamburger{display:block}
+  .booking-layout{grid-template-columns:1fr}
+  .ai-layout{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .chat-window{height:440px}
+  .ai-info{order:2}
+  .ai-layout .chat-window{order:1}
+  section{padding:52px 16px}
+}
+@media(max-width:480px){
+  .hero-title{font-size:1.75rem}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .btn-lg{width:100%;max-width:280px}
+  .features-grid{grid-template-columns:1fr}
+  .doctors-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ─── SCROLL ANIMATION ──────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ─── LOADING OVERLAY ───────────────────────────────────── */
+.overlay{
+  position:fixed;inset:0;
+  background:var(--cream);
+  display:grid;place-items:center;
+  z-index:1000;
+  transition:opacity .5s ease;
+}
+.overlay.hidden{opacity:0;pointer-events:none}
+.loader{
+  width:44px;height:44px;border-radius:50%;
+  border:3px solid var(--border);
+  border-top-color:var(--teal-500);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="overlay" id="overlay"><div class="loader"></div></div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toasts"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">🦷 رواسي</div>
+    <div class="nav-links">
+      <a href="#features">خدماتنا</a>
+      <a href="#doctors">أطباؤنا</a>
+      <a href="#booking">احجز موعد</a>
+      <a href="#ai-chat">المساعد الذكي</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-theme" id="themeBtn" title="تبديل الوضع">🌙</button>
+      <a href="#booking"><button class="btn-primary">احجز الآن</button></a>
+      <button class="nav-hamburger" id="hamburger">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" onclick="closeMobileMenu()">خدماتنا</a>
+  <a href="#doctors" onclick="closeMobileMenu()">أطباؤنا</a>
+  <a href="#booking" onclick="closeMobileMenu()">احجز موعد</a>
+  <a href="#ai-chat" onclick="closeMobileMenu()">المساعد الذكي</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-orb orb1"></div>
+  <div class="hero-bg-orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      عيادة رواسي — الحارثية، بغداد
+    </div>
+    <h1 class="hero-title">
+      ابتسامتك<br/><span>تستحق الأفضل</span>
+    </h1>
+    <p class="hero-sub">رعاية طب أسنان متكاملة بأيدي أخصائيين متمرسين. احجز موعدك الآن واحصل على استشارة فورية من مساعدنا الذكي.</p>
+    <div class="hero-ctas">
+      <a href="#booking"><button class="btn-primary btn-lg">🗓 احجز موعدك</button></a>
+      <a href="#ai-chat"><button class="btn-secondary btn-lg">🤖 تحدث مع الذكاء الاصطناعي</button></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">+2500</div><div class="stat-label">مريض سعيد</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">أطباء متخصصون</div></div>
+      <div class="stat"><div class="stat-num">98%</div><div class="stat-label">رضا المرضى</div></div>
+      <div class="stat"><div class="stat-num">10+</div><div class="stat-label">سنوات خبرة</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">خدماتنا</div>
+      <h2 class="section-title">كل ما تحتاجه تحت سقف واحد</h2>
+      <p class="section-desc">نقدم طيفاً كاملاً من خدمات طب الأسنان بأحدث التقنيات وأرقى معايير الجودة.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🦷</div>
+        <h3>زراعة الأسنان</h3>
+        <p>زراعة دائمة بجودة عالمية وراحة تامة. أحدث التقنيات لاستعادة ابتسامتك.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">✨</div>
+        <h3>تجميل الأسنان</h3>
+        <p>فينير، تبييض، تصميم الابتسامة. نحوّل ابتسامتك إلى تحفة فنية.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔧</div>
+        <h3>تقويم الأسنان</h3>
+        <p>تقويم شفاف وتقليدي للأطفال والبالغين بإشراف متخصص معتمد.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🛡</div>
+        <h3>علاج الجذور</h3>
+        <p>علاج دقيق وفعال بتقنيات متطورة وبأقل ألم ممكن.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">👶</div>
+        <h3>أسنان الأطفال</h3>
+        <p>بيئة لطيفة ومريحة تجعل زيارة طبيب الأسنان تجربة ممتعة لطفلك.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🤖</div>
+        <h3>مساعد ذكي 24/7</h3>
+        <p>احصل على إجابات فورية لاستفساراتك الطبية من مساعدنا المدعوم بـ Gemini AI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors" style="background:var(--card-bg)">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">فريقنا الطبي</div>
+      <h2 class="section-title">أطباؤنا المتخصصون</h2>
+      <p class="section-desc">نخبة من أمهر الأطباء يجمعون بين الخبرة العميقة والرعاية الإنسانية.</p>
+    </div>
+    <div class="doctors-grid">
+      <div class="doctor-card reveal">
+        <div class="doctor-avatar" style="background:linear-gradient(135deg,#0a4f4a,#1aa395)">👩‍⚕️</div>
+        <h3>د. رواسي العامري</h3>
+        <p>مديرة العيادة</p>
+        <span class="doctor-badge">زراعة وتجميل</span>
+      </div>
+      <div class="doctor-card reveal">
+        <div class="doctor-avatar" style="background:linear-gradient(135deg,#0d8b80,#1aa395)">👨‍⚕️</div>
+        <h3>د. علي العزال</h3>
+        <p>تقويم الأسنان</p>
+        <span class="doctor-badge">تقويم</span>
+      </div>
+      <div class="doctor-card reveal">
+        <div class="doctor-avatar" style="background:linear-gradient(135deg,#1aa395,#4db8b0)">👨‍⚕️</div>
+        <h3>د. عبدالله جمال</h3>
+        <p>علاج الجذور</p>
+        <span class="doctor-badge">جذور وترميم</span>
+      </div>
+      <div class="doctor-card reveal">
+        <div class="doctor-avatar" style="background:linear-gradient(135deg,#c9a84c,#e8c97a)">👩‍⚕️</div>
+        <h3>د. نهلة العبيدي</h3>
+        <p>طب أسنان الأطفال</p>
+        <span class="doctor-badge">أطفال</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">احجز موعدك</div>
+      <h2 class="section-title">حجز سريع وسهل</h2>
+      <p class="section-desc">سجّل بياناتك وستصلك رسالة تأكيد عبر واتساب مع QR Code خاص بملفك.</p>
+    </div>
+    <div class="booking-layout">
+      <div class="booking-info reveal">
+        <h3>لماذا تختار رواسي؟</h3>
+        <p>نقدم تجربة رعاية صحية متكاملة تبدأ من اللحظة التي تحجز فيها موعدك. فريقنا المتخصص هنا لإرشادك في كل خطوة.</p>
+        <div class="booking-steps">
+          <div class="step">
+            <div class="step-num">١</div>
+            <div class="step-text">
+              <h4>اختر طبيبك وموعدك</h4>
+              <p>تصفّح أطباءنا المتخصصين واختر الوقت المناسب لك.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">٢</div>
+            <div class="step-text">
+              <h4>أدخل بياناتك</h4>
+              <p>نموذج بسيط وسريع، لا يستغرق أكثر من دقيقة.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">٣</div>
+            <div class="step-text">
+              <h4>احصل على QR Code</h4>
+              <p>QR Code خاص بك يفتح ملفك الطبي مباشرة.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">٤</div>
+            <div class="step-text">
+              <h4>تأكيد عبر واتساب</h4>
+              <p>ستتلقى رسالة تأكيد فورية من العيادة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="booking-form-wrap reveal">
+        <!-- FORM -->
+        <div id="bookingForm">
+          <div class="form-title">📋 نموذج الحجز</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>الاسم الكامل *</label>
+              <input type="text" id="f-name" placeholder="محمد أحمد" required/>
+            </div>
+            <div class="form-group">
+              <label>رقم الهاتف *</label>
+              <input type="tel" id="f-phone" placeholder="07XXXXXXXXX" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>العمر</label>
+              <input type="number" id="f-age" placeholder="25" min="1" max="120"/>
+            </div>
+            <div class="form-group">
+              <label>الجنس</label>
+              <select id="f-gender">
+                <option value="">اختر...</option>
+                <option value="male">ذكر</option>
+                <option value="female">أنثى</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>اختر الطبيب *</label>
+            <select id="f-doctor" required>
+              <option value="">اختر طبيبك...</option>
+              <option value="1">د. رواسي العامري — زراعة وتجميل</option>
+              <option value="2">د. علي العزال — تقويم</option>
+              <option value="3">د. عبدالله جمال — علاج الجذور</option>
+              <option value="4">د. نهلة العبيدي — أسنان الأطفال</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>التاريخ *</label>
+              <input type="date" id="f-date" required/>
+            </div>
+            <div class="form-group">
+              <label>الوقت *</label>
+              <select id="f-time" required>
+                <option value="">اختر وقتاً...</option>
+                <option>10:00</option><option>10:30</option><option>11:00</option>
+                <option>11:30</option><option>12:00</option><option>14:00</option>
+                <option>14:30</option><option>15:00</option><option>15:30</option>
+                <option>16:00</option><option>17:00</option><option>18:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>الخدمة المطلوبة *</label>
+            <input type="text" id="f-service" placeholder="مثال: تبييض أسنان، تركيب تقويم..." required/>
+          </div>
+          <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <textarea id="f-notes" placeholder="أي معلومات إضافية تود إخبارنا بها..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;padding:14px;font-size:1rem;border-radius:12px" onclick="submitBooking()">
+            🗓 تأكيد الحجز
+          </button>
+        </div>
+        <!-- SUCCESS -->
+        <div class="form-success" id="bookingSuccess">
+          <div class="success-icon">✅</div>
+          <h3>تم تسجيل حجزك بنجاح!</h3>
+          <p id="success-msg">سنتواصل معك قريباً لتأكيد الموعد</p>
+          <div class="qr-wrap">
+            <div class="qr-label">🔳 QR Code الخاص بملفك</div>
+            <div id="qr-canvas"></div>
+            <div style="font-size:.78rem;color:var(--ink-60);text-align:center">امسح الكود لفتح ملفك الطبي مباشرة</div>
+            <button class="btn-download-qr" onclick="downloadQR()">⬇ تحميل QR Code</button>
+          </div>
+          <div style="margin-top:16px">
+            <a id="wa-link" href="#" target="_blank">
+              <button class="btn-primary" style="width:100%;padding:12px;border-radius:12px">
+                💬 تأكيد عبر واتساب
+              </button>
+            </a>
+          </div>
+          <button onclick="resetForm()" style="margin-top:12px;background:none;border:none;color:var(--teal-500);cursor:pointer;font-size:.9rem;font-family:inherit">
+            ← حجز موعد آخر
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI CHAT -->
+<section id="ai-chat">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">مساعدك الذكي</div>
+      <h2 class="section-title">استشارة طبية فورية</h2>
+      <p class="section-desc">مدعوم بتقنية Google Gemini. اسأل عن صحة أسنانك في أي وقت.</p>
+    </div>
+    <div class="ai-layout">
+      <div class="ai-info reveal">
+        <h3>ما يمكنك سؤاله</h3>
+        <p>مساعدنا الذكي يعمل على مدار الساعة ويجيب على استفساراتك الطبية باللغة العربية بدقة واحترافية.</p>
+        <div class="ai-capabilities">
+          <div class="ai-cap"><span class="ai-cap-icon">🦷</span> أعراض آلام الأسنان والفكين</div>
+          <div class="ai-cap"><span class="ai-cap-icon">💊</span> نصائح ما بعد العلاج</div>
+          <div class="ai-cap"><span class="ai-cap-icon">🧼</span> العناية اليومية بالأسنان</div>
+          <div class="ai-cap"><span class="ai-cap-icon">📅</span> مدة العلاجات المختلفة</div>
+          <div class="ai-cap"><span class="ai-cap-icon">💰</span> استفسارات عامة عن التكاليف</div>
+        </div>
+        <p style="margin-top:16px;font-size:.82rem;color:var(--ink-30);background:var(--teal-100);padding:12px;border-radius:10px;border-right:3px solid var(--teal-500)">
+          ⚠️ جميع المعلومات إرشادية فقط. التشخيص النهائي دائماً عند الطبيب المختص.
+        </p>
+      </div>
+      <div class="reveal">
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-header-text">
+              <strong>مساعد رواسي الذكي</strong>
+              <span>مدعوم بـ Google Gemini</span>
+            </div>
+            <div class="online-dot"></div>
+          </div>
+          <div class="suggested-qs">
+            <span class="sq" onclick="sendSuggested(this)">ما أسباب ألم الأسنان؟</span>
+            <span class="sq" onclick="sendSuggested(this)">كيف أعتني بأسناني؟</span>
+            <span class="sq" onclick="sendSuggested(this)">متى أحتاج تقويم أسنان؟</span>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg">
+              <div class="msg-avatar">🤖</div>
+              <div class="msg-bubble">
+                مرحباً! أنا مساعد عيادة رواسي الذكي 🦷<br/>
+                يمكنني مساعدتك في الاستفسارات المتعلقة بصحة أسنانك. اسألني بأي موضوع!
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <textarea
+              class="chat-input"
+              id="chatInput"
+              placeholder="اكتب سؤالك هنا..."
+              rows="1"
+              onkeydown="handleChatKey(event)"
+              oninput="autoResize(this)"
+            ></textarea>
+            <button class="chat-send" id="sendBtn" onclick="sendMessage()">➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🦷 رواسي لطب الأسنان</div>
+  <div class="footer-desc">ابتسامتك تستحق الأفضل — الحارثية، بغداد</div>
+  <div class="footer-links">
+    <a href="#home">الرئيسية</a>
+    <a href="#features">خدماتنا</a>
+    <a href="#doctors">أطباؤنا</a>
+    <a href="#booking">احجز موعد</a>
+    <a href="#ai-chat">المساعد الذكي</a>
+  </div>
+  <div class="footer-bottom">© 2025 رواسي لطب الأسنان · جميع الحقوق محفوظة · 📞 07747881005</div>
+</footer>
+
+<script>
+/* ─── THEME ──────────────────────────────────────────────── */
+const themeBtn = document.getElementById('themeBtn');
+const html = document.documentElement;
+let dark = localStorage.getItem('theme') === 'dark';
+applyTheme();
+
+function applyTheme(){
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+}
+themeBtn.onclick = () => { dark = !dark; localStorage.setItem('theme', dark ? 'dark' : 'light'); applyTheme(); };
+
+/* ─── MOBILE MENU ────────────────────────────────────────── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.onclick = () => mobileMenu.classList.toggle('open');
+function closeMobileMenu(){ mobileMenu.classList.remove('open'); }
+document.addEventListener('click', e => {
+  if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMobileMenu();
+});
+
+/* ─── LOADING ────────────────────────────────────────────── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const overlay = document.getElementById('overlay');
+    overlay.classList.add('hidden');
+    setTimeout(() => overlay.remove(), 600);
+  }, 500);
+});
+
+/* ─── REVEAL ON SCROLL ───────────────────────────────────── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ─── DATE MIN ───────────────────────────────────────────── */
+document.getElementById('f-date').min = new Date().toISOString().split('T')[0];
+
+/* ─── BOOKING ────────────────────────────────────────────── */
+let currentPatientId = null;
+
+function submitBooking(){
+  const name    = document.getElementById('f-name').value.trim();
+  const phone   = document.getElementById('f-phone').value.trim();
+  const doctor  = document.getElementById('f-doctor');
+  const date    = document.getElementById('f-date').value;
+  const time    = document.getElementById('f-time').value;
+  const service = document.getElementById('f-service').value.trim();
+
+  if(!name||!phone||!doctor.value||!date||!time||!service){
+    toast('⚠️ يرجى تعبئة جميع الحقول المطلوبة');
+    return;
+  }
+
+  // Generate unique patient ID
+  const patientId = 'RW-' + Date.now().toString(36).toUpperCase();
+  currentPatientId = patientId;
+
+  const doctorName = doctor.options[doctor.selectedIndex].text;
+  const age    = document.getElementById('f-age').value || '—';
+  const gender = document.getElementById('f-gender').value === 'male' ? 'ذكر' : document.getElementById('f-gender').value === 'female' ? 'أنثى' : '—';
+  const notes  = document.getElementById('f-notes').value.trim() || '—';
+
+  // Show success
+  document.getElementById('bookingForm').style.display='none';
+  document.getElementById('bookingSuccess').classList.add('show');
+  document.getElementById('success-msg').textContent =
+    `${name}، موعدك يوم ${date} الساعة ${time} مع ${doctorName}`;
+
+  // Generate QR
+  generateQR(patientId, name, phone, date, time, doctorName, service);
+
+  // WhatsApp link
+  const phone_normalized = phone.replace(/\D/g,'').replace(/^0/,'964');
+  const msg = encodeURIComponent(
+    `مرحباً، أرغب بتأكيد موعدي:\n\n👤 الاسم: ${name}\n📞 الهاتف: ${phone}\n🆔 رقم الملف: ${patientId}\n💼 الخدمة: ${service}\n👨‍⚕️ الطبيب: ${doctorName}\n📅 التاريخ: ${date}\n🕐 الوقت: ${time}\n\nشكراً لكم 🌟`
+  );
+  document.getElementById('wa-link').href = `https://wa.me/9647747881005?text=${msg}`;
+
+  toast('✅ تم حجز موعدك بنجاح!');
+}
+
+function generateQR(patientId, name, phone, date, time, doctor, service){
+  const container = document.getElementById('qr-canvas');
+  container.innerHTML='';
+  const profileUrl =
+    `${window.location.origin}/patient?id=${patientId}&name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}&date=${date}&time=${time}&doctor=${encodeURIComponent(doctor)}&service=${encodeURIComponent(service)}`;
+
+  new QRCode(container, {
+    text: profileUrl,
+    width: 160,
+    height: 160,
+    colorDark: getComputedStyle(document.documentElement).getPropertyValue('--teal-900').trim() || '#0a3d38',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+function downloadQR(){
+  const canvas = document.querySelector('#qr-canvas canvas');
+  if(!canvas){ toast('⚠️ QR Code غير جاهز بعد'); return; }
+  const link = document.createElement('a');
+  link.download = `rawasi-patient-${currentPatientId}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  toast('⬇ تم تحميل QR Code');
+}
+
+function resetForm(){
+  document.getElementById('bookingSuccess').classList.remove('show');
+  document.getElementById('bookingForm').style.display='';
+  document.getElementById('bookingForm').querySelectorAll('input,select,textarea').forEach(el => el.value='');
+  document.getElementById('qr-canvas').innerHTML='';
+}
+
+/* ─── AI CHAT ────────────────────────────────────────────── */
+const GEMINI_SYSTEM =
+  `أنت مساعد ذكي متخصص في طب الأسنان لعيادة رواسي في بغداد. 
+أجب باللغة العربية الفصحى فقط. كن موجزاً، ودوداً، ومفيداً.
+ساعد في الاستفسارات المتعلقة بصحة الأسنان والعلاجات والعناية اليومية.
+لا تقدم تشخيصاً طبياً نهائياً.
+في نهاية كل رد يحتوي معلومات طبية أضف بالضبط هذه الجملة على سطر منفصل:
+"هذه المعلومات إرشادية فقط، والتشخيص النهائي عند الطبيب."`;
+
+let chatHistory = [];
+let isTyping = false;
+
+function sendSuggested(el){ 
+  document.getElementById('chatInput').value = el.textContent;
+  sendMessage();
+}
+
+function handleChatKey(e){
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+}
+
+function autoResize(el){
+  el.style.height='auto';
+  el.style.height = Math.min(el.scrollHeight, 120)+'px';
+}
+
+async function sendMessage(){
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if(!msg || isTyping) return;
+
+  input.value=''; input.style.height='auto';
+  appendMsg('user', msg);
+  chatHistory.push({ role:'user', parts:[{text:msg}] });
+
+  isTyping = true;
+  document.getElementById('sendBtn').disabled = true;
+  const typingEl = appendTyping();
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${getApiKey()}`,
+      {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          system_instruction:{ parts:[{ text: GEMINI_SYSTEM }] },
+          contents: chatHistory,
+          generationConfig:{ maxOutputTokens:600, temperature:0.7 }
+        })
+      }
+    );
+
+    typingEl.remove();
+
+    if(!res.ok){
+      const err = await res.json().catch(()=>({}));
+      throw new Error(err?.error?.message || `HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'عذراً، لم أستطع الإجابة. يرجى المحاولة مجدداً.';
+
+    chatHistory.push({ role:'model', parts:[{text:reply}] });
+    appendMsg('bot', reply);
+
+  } catch(err){
+    typingEl?.remove();
+    let errMsg = 'حدث خطأ في الاتصال بالمساعد الذكي.';
+    if(err.message.includes('API_KEY_INVALID') || err.message.includes('400')){
+      errMsg = 'مفتاح Gemini API غير صحيح. يرجى التحقق من الإعدادات.';
+    } else if(err.message.includes('429')){
+      errMsg = 'تم تجاوز الحد المسموح من الطلبات. يرجى الانتظار قليلاً.';
+    }
+    appendMsg('bot', errMsg + '\n\n' + 'هذه المعلومات إرشادية فقط، والتشخيص النهائي عند الطبيب.');
+    console.error('Gemini error:', err);
+  }
+
+  isTyping = false;
+  document.getElementById('sendBtn').disabled = false;
+}
+
+function appendMsg(who, text){
+  const msgs = document.getElementById('chatMessages');
+  const wrap = document.createElement('div');
+  wrap.className = `msg ${who==='user'?'user':''}`;
+  wrap.innerHTML = `
+    <div class="msg-avatar">${who==='user'?'👤':'🤖'}</div>
+    <div class="msg-bubble">${escapeHtml(text).replace(/\n/g,'<br/>')}</div>
+  `;
+  msgs.appendChild(wrap);
+  msgs.scrollTop = msgs.scrollHeight;
+  return wrap;
+}
+
+function appendTyping(){
+  const msgs = document.getElementById('chatMessages');
+  const wrap = document.createElement('div');
+  wrap.className = 'msg';
+  wrap.innerHTML = `
+    <div class="msg-avatar">🤖</div>
+    <div class="typing-indicator">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+    </div>
+  `;
+  msgs.appendChild(wrap);
+  msgs.scrollTop = msgs.scrollHeight;
+  return wrap;
+}
+
+function escapeHtml(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function getApiKey(){
+  // For demo: try to get from meta tag or prompt once
+  let key = sessionStorage.getItem('gemini_key');
+  if(!key){
+    key = prompt('🔑 أدخل مفتاح Gemini API الخاص بك:\n(يمكنك الحصول عليه من aistudio.google.com/app/apikey)\nأو اتركه فارغاً للاختبار:') || 'DEMO_MODE';
+    sessionStorage.setItem('gemini_key', key);
+  }
+  return key;
+}
+
+/* ─── TOAST ──────────────────────────────────────────────── */
+function toast(msg, dur=3000){
+  const c = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className='toast'; el.textContent=msg;
+  c.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(()=>el.remove(),300); }, dur);
+}
+</script>
+</body>
+</html>

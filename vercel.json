@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "buildCommand": "pnpm --filter @workspace/api-server run build",
+  "outputDirectory": "artifacts/api-server/dist",
+  "functions": {
+    "artifacts/api-server/dist/index.mjs": {
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/artifacts/api-server/dist/index.mjs"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production",
+    "STORAGE_PROVIDER": "vercel"
+  }
+}
